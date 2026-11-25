@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hasta el 24 — Nuestro Primer Diciembre</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial) & Plus Jakarta Sans (Moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#050811',
+              900: '#070c18',
+              800: '#0d1528',
+              700: '#14203b',
+            },
+            champagne: {
+              200: '#f9eacc',
+              300: '#f3d99b',
+              400: '#e5c17b',
+              500: '#cca352',
+              600: '#a67f35',
+            },
+            cream: {
+              50: '#fcfaf5',
+              100: '#f7f4ec',
+              200: '#e6e0d2',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px -5px rgba(229, 193, 123, 0.22)',
+            'gold-intense': '0 0 35px -2px rgba(229, 193, 123, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base, safe-areas móviles y tipografía fluida */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #060a14;
+      color: #f7f4ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .hero-title {
+      font-size: clamp(3.1rem, 11vw, 4.75rem);
+      line-height: 1.04;
+    }
+
+    .section-title {
+      font-size: clamp(2.15rem, 7.5vw, 3.65rem);
+      line-height: 1.1;
+    }
+
+    /* Evita zoom automático en iOS/Android al escribir en inputs */
+    textarea, input {
+      font-size: 16px !important;
+    }
+
+    /* Grano editorial sutil en el fondo */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 16px rgba(229, 193, 123, 0.14); border-color: rgba(229, 193, 123, 0.45); }
+      50% { box-shadow: 0 0 26px rgba(229, 193, 123, 0.30); border-color: rgba(243, 217, 155, 0.85); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .card-available {
+      animation: pulseGold 4s ease-in-out infinite;
+    }
+
+    .vinyl-spin {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* Estilo ticket troquelado para los vales */
+    .ticket-cutout {
+      position: relative;
+      background: linear-gradient(135deg, rgba(20, 32, 59, 0.96) 0%, rgba(10, 16, 31, 0.99) 100%);
+    }
+    .ticket-cutout::before,
+    .ticket-cutout::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      background-color: #0b1120;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      border: 1px solid rgba(229, 193, 123, 0.3);
+      z-index: 10;
+    }
+    .ticket-cutout::before { left: -11px; }
+    .ticket-cutout::after { right: -11px; }
+
+    /* Barras de ecualizador de audio */
+    .eq-bar {
+      width: 2.5px;
+      background-color: #e5c17b;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eq 0.9s ease-in-out infinite alternate; }
+    .playing .eq-bar:nth-child(2) { animation: eq 0.6s ease-in-out infinite alternate 0.2s; }
+    .playing .eq-bar:nth-child(3) { animation: eq 1.1s ease-in-out infinite alternate 0.4s; }
+    .playing .eq-bar:nth-child(4) { animation: eq 0.75s ease-in-out infinite alternate 0.1s; }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    /* Canvas táctil de Rasca y Gana */
+    #scratch-canvas {
+      touch-action: none;
+    }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #060a14; }
+    ::-webkit-scrollbar-thumb { background: rgba(229, 193, 123, 0.25); border-radius: 10px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-400/30 selection:text-champagne-200">
+
+  <!-- Reproductor oculto de YouTube en segundo plano -->
+  <div class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Canvas de Partículas Doradas / Luces Nocturnas -->
+  <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="noise-overlay"></div>
+
+  <!-- =========================================================
+       PANTALLA DE BIENVENIDA EDITORIAL (SPLASH SCREEN)
+  ========================================================== -->
+  <section id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-10 sm:py-12 bg-midnight-950/95 backdrop-blur-md transition-all duration-1000" style="padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));">
+    <!-- Ornamento superior -->
+    <div class="w-full max-w-md flex flex-col items-center text-center pt-2">
+      <span class="text-[11px] uppercase tracking-[0.35em] text-champagne-400/85 font-medium">Edición Especial · Diciembre</span>
+      <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-champagne-400/50 to-transparent mt-3"></div>
+    </div>
+
+    <!-- Contenido central -->
+    <div class="max-w-lg text-center space-y-5 my-auto px-2">
+      <p class="font-serif italic text-xl sm:text-2xl text-champagne-300/95">
+        Para mi copilota favorita
+      </p>
+      <h1 class="font-serif hero-title font-normal tracking-tight text-cream-50">
+        Hasta el <span class="italic text-champagne-400">24</span>
+      </h1>
+      <p class="text-sm sm:text-base text-cream-200/80 font-light leading-relaxed max-w-md mx-auto">
+        Nuestro primer diciembre juntos. 24 días, 24 detalles pensados sin prisa y con intención, para recordarte cómo se siente cuando alguien te elige de verdad.
+      </p>
+    </div>
+
+    <!-- Botón de entrada y nota de audio -->
+    <div class="w-full max-w-xs flex flex-col items-center space-y-4">
+      <button id="enter-btn" type="button" class="group relative w-full min-h-[54px] py-4 px-7 rounded-full bg-gradient-to-r from-champagne-500 via-champagne-400 to-champagne-300 text-midnight-950 font-semibold text-xs sm:text-sm tracking-[0.15em] uppercase shadow-gold-intense hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer overflow-hidden">
+        <span class="relative z-10 flex items-center justify-center gap-2.5">
+          <span>Abrir mi calendario</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </span>
+      </button>
+      <p class="text-[11px] text-cream-200/55 tracking-wide flex items-center justify-center gap-1.5 text-center">
+        <svg class="w-3.5 h-3.5 text-champagne-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+        </svg>
+        <span>Sube el volumen para escuchar nuestra canción</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DEL CALENDARIO
+  ========================================================== -->
+  <main id="main-app" class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-8 pt-8 sm:pt-12 pb-28 opacity-0 transition-opacity duration-1000">
+    
+    <!-- Banner de Modo Prueba (solo visible si MODO_PRUEBA = true) -->
+    <div id="test-mode-banner" class="hidden mb-6 py-2 px-4 rounded-full bg-champagne-400/10 border border-champagne-400/30 text-center max-w-md mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.2em] text-champagne-300">
+        ✦ Modo Vista Previa Activo ✦
+      </p>
+    </div>
+
+    <!-- Banner de Cuenta Regresiva (visible antes del 1 de diciembre) -->
+    <div id="countdown-banner" class="hidden mb-8 p-4 sm:p-5 rounded-2xl bg-midnight-800/80 border border-champagne-400/30 text-center max-w-md mx-auto shadow-gold-glow space-y-1">
+      <span class="text-[10px] uppercase tracking-[0.25em] text-champagne-400">Cuenta Regresiva</span>
+      <p id="countdown-text" class="font-serif italic text-xl sm:text-2xl text-cream-50">
+        Faltan pocos días para el 1 de diciembre
+      </p>
+      <p class="text-xs text-cream-200/60 font-light">
+        Cada sobre se irá desbloqueando día tras día en tiempo real.
+      </p>
+    </div>
+
+    <!-- Encabezado Editorial -->
+    <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-3.5 px-2">
+      <div class="inline-flex items-center gap-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne-400/90">
+        <span>1 de Diciembre</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne-400/60"></span>
+        <span>24 de Diciembre</span>
+      </div>
+      
+      <h2 class="font-serif section-title font-normal text-cream-50 tracking-tight">
+        Nuestro Primer <span class="italic text-champagne-400">Diciembre</span>
+      </h2>
+      
+      <p class="text-xs sm:text-base text-cream-200/75 font-light leading-relaxed max-w-lg mx-auto">
+        Cada día guarda una excusa para verte sonreír, una ruta pendiente o algo que quiero que sepas, mi copilota. Abre un sobre cada día.
+      </p>
+
+      <!-- Barra de Progreso Editorial -->
+      <div class="pt-3 max-w-xs mx-auto space-y-2">
+        <div class="flex justify-between items-center text-[11px] sm:text-xs text-champagne-300/85 font-light tracking-wider">
+          <span id="progress-text">0 de 24 recuerdos descubiertos</span>
+          <span id="progress-percent" class="font-serif italic text-sm text-champagne-400">0%</span>
+        </div>
+        <div class="w-full h-[3px] bg-midnight-700 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-champagne-500 to-champagne-300 transition-all duration-700 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cuadrícula de 24 Días (3 columnas cómodas en móvil, 4 en tablet, 6 en escritorio) -->
+    <section aria-label="Calendario de 24 días">
+      <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- Pie de página íntimo -->
+    <footer class="mt-16 sm:mt-20 text-center space-y-2.5 border-t border-champagne-400/10 pt-8 px-4">
+      <p class="font-serif italic text-lg sm:text-xl text-champagne-300/85">
+        "Lo mejor de cualquier camino siempre será quién va detrás abrazándome, mi copilota."
+      </p>
+      <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-cream-200/40">
+        Hecho a medida para ti · Primer Diciembre Juntos
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE AUDIO AMBIENTAL (OPTIMIZADO PARA PULGAR EN MÓVIL)
+  ========================================================== -->
+  <button id="audio-toggle" type="button" aria-label="Pausar o activar música de fondo" class="fixed right-4 z-40 flex items-center gap-2.5 min-h-[48px] px-4 py-3 rounded-full bg-midnight-800/95 backdrop-blur-md border border-champagne-400/35 text-champagne-300 shadow-gold-glow active:scale-95 hover:border-champagne-400/75 transition-all duration-300 cursor-pointer" style="bottom: calc(1.15rem + env(safe-area-inset-bottom));">
+    <div id="eq-container" class="flex items-end gap-[3px] h-4 w-4 justify-center">
+      <span class="eq-bar h-1.5"></span>
+      <span class="eq-bar h-3"></span>
+      <span class="eq-bar h-2"></span>
+      <span class="eq-bar h-2.5"></span>
+    </div>
+    <span id="audio-label" class="text-[11px] font-medium tracking-wider uppercase">Música</span>
+  </button>
+
+  <!-- =========================================================
+       TOAST DE NOTIFICACIONES / ALERTA ELEGANTE
+  ========================================================== -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-sm">
+    <div id="toast-box" class="opacity-0 -translate-y-4 transition-all duration-300 bg-midnight-800/95 backdrop-blur-md border border-champagne-400/45 text-cream-100 px-5 py-3.5 rounded-2xl shadow-gold-intense text-center">
+      <p id="toast-message" class="text-xs sm:text-sm font-light tracking-wide text-champagne-200"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL INTERACTIVO DE CADA DÍA
+  ========================================================== -->
+  <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-6 bg-midnight-950/88 backdrop-blur-md opacity-0 transition-opacity duration-300" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
+    <div id="modal-card" class="relative w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-3xl bg-gradient-to-b from-midnight-800 to-midnight-900 border border-champagne-400/35 p-5 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300">
+      
+      <!-- Botón Cerrar con área táctil amplia -->
+      <button id="close-modal" type="button" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-midnight-950/70 border border-champagne-400/25 flex items-center justify-center text-cream-200/80 hover:text-champagne-300 hover:border-champagne-400/60 active:scale-90 transition-all cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Encabezado del Modal -->
+      <div class="text-center space-y-2 pb-5 pt-2 border-b border-champagne-400/15 pr-6 pl-6">
+        <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.22em] bg-champagne-400/10 text-champagne-300 border border-champagne-400/25">
+          Diciembre · Día 01
+        </span>
+        <h3 id="modal-title" class="font-serif text-2xl sm:text-4xl text-cream-50 font-normal pt-1 leading-tight">
+          Título del día
+        </h3>
+      </div>
+
+      <!-- Cuerpo Dinámico según el tipo de experiencia -->
+      <div id="modal-body" class="pt-5 space-y-5">
+        <!-- Se inyecta dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CONFIGURACIÓN, YOUTUBE AUDIO, 24 DÍAS Y LÓGICA
+  ========================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CONFIGURACIÓN PRINCIPAL (EDITABLE)
+     * ============================================================================
+     */
+    const TU_NUMERO_WHATSAPP = "573215007548"; // Incluye indicativo de país (57 Colombia) sin '+' ni espacios
+    const MODO_PRUEBA = true; // false = bloqueo real por fecha (solo abre del día 1 al día actual de diciembre)
+    const YOUTUBE_VIDEO_ID = "MTwrIg6ETlk"; // Canción romántica de fondo (https://youtu.be/MTwrIg6ETlk)
+
+    /**
+     * ============================================================================
+     * 2. LAS 4 DEDICATORIAS MUSICALES EN YOUTUBE MUSIC (GRATIS, SIN SUSCRIPCIÓN)
+     * ============================================================================
+     */
+    const CANCIONES_YTMUSIC = {
+      // DÍA 2 (Mié 2 Dic): "Esta canción es para ti"
+      dia2: {
+        titulo: "Esta Canción Es Para Ti",
+        artista: "Dedicada desde el primer momento",
+        ytMusicUrl: "https://music.youtube.com/search?q=Esta+cancion+es+para+ti",
+        nota: "No hace falta dar muchas vueltas cuando la letra lo dice todo por mí: esta canción es para ti, porque llegaste a cambiar la vibra de mis días."
+      },
+      // DÍA 4 (Vie 4 Dic): "Eres Ese Algo" - La Maquinaria Norteña
+      dia4: {
+        titulo: "Eres Ese Algo",
+        artista: "La Maquinaria Norteña",
+        ytMusicUrl: "https://music.youtube.com/search?q=Eres+Ese+Algo+La+Maquinaria+Nortena",
+        nota: "Porque tienes ese algo que no se encuentra en cualquier parte: tu forma de mirar, de reírte y de hacer que todo valga la pena cuando estoy contigo."
+      },
+      // DÍA 12 (Sáb 12 Dic): "Te Perdiste Mi Amor" (Tampoco soy perfecto, solo sé que yo te quiero así) - Prince Royce
+      dia12: {
+        titulo: "Tampoco Soy Perfecto (Solo Sé Que Yo Te Quiero Así)",
+        artista: "Prince Royce & Thalía · Te Perdiste Mi Amor",
+        ytMusicUrl: "https://music.youtube.com/search?q=Te+Perdiste+Mi+Amor+Prince+Royce",
+        nota: "No vengo a venderte perfección, vengo a darte algo real: tampoco soy perfecto, solo sé que yo te quiero así, con hechos, sin dudas y cuidándote bonito."
+      },
+      // DÍA 20 (Dom 20 Dic): "Eres Dueña de Mi Vida y Amor"
+      dia20: {
+        titulo: "Eres Dueña de Mi Vida y Amor",
+        artista: "Para cerrar este primer diciembre",
+        ytMusicUrl: "https://music.youtube.com/search?q=Eres+duena+de+mi+vida+y+amor",
+        nota: "A pocos días de Nochebuena, esta canción resume lo que siento cada vez que te veo sonreír: eres dueña de mis mejores momentos y de estas ganas de seguir sumando contigo."
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. CONTENIDO COMPLETO DE LOS 24 DÍAS DE DICIEMBRE 2026 (MAR 1 A JUE 24)
+     * ============================================================================
+     */
+    const DAYS_DATA = [
+      {
+        day: 1,
+        weekday: 'Mar',
+        type: 'carta',
+        tag: 'Martes 01 · El Comienzo',
+        title: 'Nuestro Primer Diciembre',
+        body: [
+          'Hoy empieza diciembre, y aunque para muchos es solo el último mes del año, para mí tiene algo distinto: es el primero que pasamos juntos.',
+          'No quiero prometerte cosas imposibles ni llenarte de palabras vacías. Prefiero demostrártelo con hechos, con tiempo de calidad y con la tranquilidad de saber que conmigo no tienes que dudar ni adivinar intenciones.',
+          'Prepárate, mi copilota, porque durante los próximos 24 días vas a descubrir un detalle nuevo cada mañana. Algunos días serán planes y otros palabras para recordarte lo que vales.'
+        ],
+        signature: 'Tuyo, desde el día uno.'
+      },
+      {
+        day: 2,
+        weekday: 'Mié',
+        type: 'musica',
+        tag: 'Miércoles 02 · Dedicatoria Musical #1',
+        title: 'Esta Canción Es Para Ti',
+        songTitle: CANCIONES_YTMUSIC.dia2.titulo,
+        artist: CANCIONES_YTMUSIC.dia2.artista,
+        musicUrl: CANCIONES_YTMUSIC.dia2.ytMusicUrl,
+        note: CANCIONES_YTMUSIC.dia2.nota
+      },
+      {
+        day: 3,
+        weekday: 'Jue',
+        type: 'rasca',
+        tag: 'Jueves 03 · Cero Estrés',
+        title: 'Rasca y Relájate',
+        subtitle: 'Pasa tu dedo sobre la lámina dorada para descubrir cómo te voy a consentir.',
+        hiddenTitle: 'Sesión de Masajes Relajantes',
+        hiddenText: 'Vale por una sesión completa de masajes en espalda, cuello y hombros, con luz tenue, música tranquila y cero afanes. Hoy tú solo te dejas consentir.',
+        whatsappMsg: '¡Acabo de rascar el Día 3! Reclamo mi sesión de masajes relajantes hoy mismo 💆‍♀️✨'
+      },
+      {
+        day: 4,
+        weekday: 'Vie',
+        type: 'musica',
+        tag: 'Viernes 04 · Dedicatoria Musical #2',
+        title: 'Tienes Ese Algo',
+        songTitle: CANCIONES_YTMUSIC.dia4.titulo,
+        artist: CANCIONES_YTMUSIC.dia4.artista,
+        musicUrl: CANCIONES_YTMUSIC.dia4.ytMusicUrl,
+        note: CANCIONES_YTMUSIC.dia4.nota
+      },
+      {
+        day: 5,
+        weekday: 'Sáb',
+        type: 'carta',
+        tag: 'Sábado 05 · Tu Lugar Seguro',
+        title: 'Quererte Bien y Sin Dudas',
+        body: [
+          'Hoy es sábado y no hace falta hacer ruido ni salir corriendo a ningún lado para decirte esto: quiero que conmigo conozcas lo que es un amor sano, firme y bonito.',
+          'Sé que a veces cuesta bajar la guardia cuando en el pasado hubo cosas que lastimaron. Por eso mi intención no es apurarte, sino demostrarte con constancia que tienes al lado a un hombre con carácter, iniciativa y paz.',
+          'Conmigo estás a salvo, mi copilota.'
+        ],
+        signature: 'Con hechos, siempre.'
+      },
+      {
+        day: 6,
+        weekday: 'Dom',
+        type: 'pregunta',
+        tag: 'Domingo 06 · Plan en Casa',
+        title: 'Saga de Películas Disney',
+        question: 'Hoy toca maratón de saga de películas con cobijas y comida rica. Regla oficial de la noche: prohibido pasarse de lista, hoy es 100% para ver las pelis (aunque te cueste). ¿Qué saga o películas elegimos para hoy?',
+        placeholder: 'Escribe aquí qué saga vemos hoy...',
+        whatsappPrefix: 'Para nuestro maratón de hoy (con regla de no pasarse de lista 👀🎬), elijo ver: '
+      },
+      {
+        day: 7,
+        weekday: 'Lun',
+        type: 'vale',
+        tag: 'Lunes 07 · Noche de Velitas',
+        title: 'Salir a Ver Luces Navideñas',
+        folio: 'VALE #07-DIC · VELITAS',
+        voucherTitle: 'Tour Nocturno de Luces y Alumbrados',
+        voucherDesc: 'Hoy 7 de diciembre se celebra como se debe: válido por salir juntos en la noche a recorrer los alumbrados y luces navideñas, pedir nuestro deseo de velitas y disfrutar el ambiente de nuestro primer diciembre.',
+        whatsappMsg: '¡Abrí el Día 7! Hoy es noche de velitas y reclamo mi vale para salir a ver las luces navideñas juntos 🕯️✨'
+      },
+      {
+        day: 8,
+        weekday: 'Mar',
+        type: 'pregunta',
+        tag: 'Martes 08 · Reto Creativo',
+        title: 'Sorpresa Por Colores',
+        question: 'Vamos a jugar a sorprendernos: cada uno elige un color para el otro y nos llevamos comida, dulces o detallitos de ese color. ¿Qué color te gustaría que me toque buscar para ti?',
+        placeholder: 'Escribe tu color favorito para el reto...',
+        whatsappPrefix: '¡Acepto el reto de sorpresas por colores! El color que quiero que busques para mí es: '
+      },
+      {
+        day: 9,
+        weekday: 'Mié',
+        type: 'carta',
+        tag: 'Miércoles 09 · A Mitad de Semana',
+        title: 'Por Qué Eres Distinta',
+        body: [
+          'No todos los días hay que salir para hacer un momento especial. A veces basta con parar cinco minutos en mitad de la semana para recordarte algo simple: me encanta lo genuina que eres.',
+          'Me gusta cómo piensas, tu energía y la forma en que haces que hasta lo más cotidiano se sienta diferente cuando estamos juntos.',
+          'Que tengas un gran miércoles, mi copilota.'
+        ],
+        signature: 'Pensando en ti.'
+      },
+      {
+        day: 10,
+        weekday: 'Jue',
+        type: 'rasca',
+        tag: 'Jueves 10 · Recuerdo Físico',
+        title: 'Rasca Nuestro Recuerdo',
+        subtitle: 'Desliza tu dedo sobre el dorado para descubrir qué vamos a inmortalizar.',
+        hiddenTitle: 'Fotos Juntos en Cabina Fotográfica',
+        hiddenText: 'Vale por meternos a una cabina de fotos, hacer caras serias, chistosas y románticas, y quedarnos con las tiras impresas de nuestro primer diciembre.',
+        whatsappMsg: '¡Rasqué el Día 10! Nos vamos a tomar fotos en cabina fotográfica 📸✨'
+      },
+      {
+        day: 11,
+        weekday: 'Vie',
+        type: 'pregunta',
+        tag: 'Viernes 11 · Chefs en Casa',
+        title: 'Cocinemos Algo Juntos',
+        question: 'Hoy viernes cambiamos cualquier restaurante por nuestra propia cocina: lleguemos a un acuerdo de qué preparar juntos, ponemos música y cocinamos entre risas. ¿Qué receta propones que hagamos?',
+        placeholder: 'Propón qué cocinamos juntos este viernes...',
+        whatsappPrefix: '¡Me encanta el plan de cocinar juntos hoy viernes! Propongo que preparemos: '
+      },
+      {
+        day: 12,
+        weekday: 'Sáb',
+        type: 'musica',
+        tag: 'Sábado 12 · Dedicatoria Musical #3',
+        title: 'Yo Te Quiero Así',
+        songTitle: CANCIONES_YTMUSIC.dia12.titulo,
+        artist: CANCIONES_YTMUSIC.dia12.artista,
+        musicUrl: CANCIONES_YTMUSIC.dia12.ytMusicUrl,
+        note: CANCIONES_YTMUSIC.dia12.nota
+      },
+      {
+        day: 13,
+        weekday: 'Dom',
+        type: 'pregunta',
+        tag: 'Domingo 13 · Revancha Gamer',
+        title: 'Videojuegos + Reto Comprometedor',
+        question: 'Tarde de videojuegos o consola. El que pierda cumple este reto sin excusas: mirar al ganador fijo a los ojos por 30 segundos sin reírse, darle 3 besos donde el ganador elija y decirle al oído qué es lo que más le gusta de él/ella (a ver si no te pones roja). ¿En qué juego me vas a retar?',
+        placeholder: 'Escribe el juego donde te voy a ganar...',
+        whatsappPrefix: '¡Acepto el reto de videojuegos del Día 13 (con todo y castigo para el que pierda 👀🔥)! Quiero jugar: '
+      },
+      {
+        day: 14,
+        weekday: 'Lun',
+        type: 'carta',
+        tag: 'Lunes 14 · Sin Poses',
+        title: 'Construyendo Lo Real',
+        body: [
+          'Estamos justo a diez días de Nochebuena y me gusta ver cómo lo nuestro se siente cada vez más natural.',
+          'No necesitamos aparentar nada ni seguir guiones; me basta con que sepas que tienes a alguien que te respalda, que te escucha de verdad y que disfruta verte crecer y sonreír.',
+          'Sigamos construyendo sin prisa pero con paso firme.'
+        ],
+        signature: 'Con intención, siempre.'
+      },
+      {
+        day: 15,
+        weekday: 'Mar',
+        type: 'pregunta',
+        tag: 'Martes 15 · Confesiones',
+        title: 'Secretos Íntimos',
+        question: 'Hoy toca abrirnos un poco más: cuéntame un secreto íntimo, una confesión o algo que casi nadie sepa de ti. Yo también te contaré uno mío cuando nos veamos.',
+        placeholder: 'Escribe aquí tu secreto o confesión...',
+        whatsappPrefix: 'Mi confesión / secreto para el Día 15 es: '
+      },
+      {
+        day: 16,
+        weekday: 'Mié',
+        type: 'vale',
+        tag: 'Miércoles 16 · Paladar Valiente',
+        title: 'Probar Algo Raro Juntos',
+        folio: 'VALE #16-DIC',
+        voucherTitle: 'Reto Gastronómico: Comida Rara o Exótica',
+        voucherDesc: 'Válido por ir a probar juntos un plato, bebida o dulce totalmente raro o que nunca hayamos probado antes. El primero que haga mala cara invita el postre.',
+        whatsappMsg: '¡Reclamo mi VALE #16-DIC! Vamos a probar comida rara juntos, a ver quién se atreve primero 🍜👀'
+      },
+      {
+        day: 17,
+        weekday: 'Jue',
+        type: 'pregunta',
+        tag: 'Jueves 17 · Nuestra Banda Sonora',
+        title: 'Playlist Personalizada',
+        question: 'Vamos a armar nuestra propia playlist personalizada en YouTube Music con las canciones que nos recuerdan a nosotros, a nuestras rodadas y a nuestros momentos. Escribe las primeras 3 canciones que no pueden faltar:',
+        placeholder: '1. ...  2. ...  3. ...',
+        whatsappPrefix: 'Para crear nuestra playlist personalizada, estas son mis primeras 3 canciones:\n'
+      },
+      {
+        day: 18,
+        weekday: 'Vie',
+        type: 'vale',
+        tag: 'Viernes 18 · Aventura en Moto #1',
+        title: 'Viernes de Rodada y Antojo Nocturno',
+        folio: 'VALE #18-DIC · RUTA VIERNES',
+        voucherTitle: 'Rodada Nocturna + Parada por Bebida Caliente',
+        voucherDesc: 'Por fin es viernes y arrancan las aventuras en moto del cierre de mes: válido por salir a rodar esta noche sin afán, sentir el aire fresco en carretera y parar por algo caliente o un antojo rico mientras tú vas abrazándome como mi copilota favorita.',
+        whatsappMsg: '¡Llegó el viernes! Reclamo mi VALE #18-DIC para salir a rodar en moto esta noche 🏍️🔥'
+      },
+      {
+        day: 19,
+        weekday: 'Sáb',
+        type: 'vale',
+        tag: 'Sábado 19 · Aventura en Moto #2',
+        title: 'Sábado de Mirador y Atardecer',
+        folio: 'VALE #19-DIC · RUTA MIRADOR',
+        voucherTitle: 'Escapada en Moto al Mirador',
+        voucherDesc: 'Sábado de carretera, curvas y paisaje: válido por escaparnos en moto hasta un mirador alto para ver caer el atardecer y encenderse las luces de la ciudad lejos del ruido. Tú solo ponte tu chaqueta favorita; del resto me encargo yo.',
+        whatsappMsg: '¡Sábado de aventura! Activo mi VALE #19-DIC para ir en moto hasta el mirador 🌅🏍️'
+      },
+      {
+        day: 20,
+        weekday: 'Dom',
+        type: 'musica',
+        tag: 'Domingo 20 · Dedicatoria Musical #4',
+        title: 'Dueña de Mi Vida y Amor',
+        songTitle: CANCIONES_YTMUSIC.dia20.titulo,
+        artist: CANCIONES_YTMUSIC.dia20.artista,
+        musicUrl: CANCIONES_YTMUSIC.dia20.ytMusicUrl,
+        note: CANCIONES_YTMUSIC.dia20.nota
+      },
+      {
+        day: 21,
+        weekday: 'Lun',
+        type: 'carta',
+        tag: 'Lunes 21 · Gratitud',
+        title: 'En La Moto y En La Vida',
+        body: [
+          'Cuando te subes conmigo a la moto, pones tu confianza en mis manos. Sabes que voy a cuidar cada curva, cada freno y cada kilómetro para que llegues bien.',
+          'En la vida quiero ser exactamente lo mismo para ti: un respaldo firme, un lugar seguro al que siempre puedas volver y alguien que te demuestre con hechos que elegirse vale la pena.',
+          'Gracias por dejarme ser ese hombre en tu vida.'
+        ],
+        signature: 'Siempre cuidándote.'
+      },
+      {
+        day: 22,
+        weekday: 'Mar',
+        type: 'rasca',
+        tag: 'Martes 22 · Pausa Antes de Navidad',
+        title: 'Rasca Tu Invitación',
+        subtitle: 'Pasa tu dedo por la tarjeta dorada para revelar el plan tranquilo de hoy.',
+        hiddenTitle: 'Tarde de Café Aesthetic Sin Celulares',
+        hiddenText: 'Vale por sentarnos en un café bonito a conversar sin prisas, lejos del afán de diciembre, disfrutando algo rico y mirándonos sin pantallas de por medio.',
+        whatsappMsg: '¡Descubrí el Día 22! Vamos por ese café bonito y charla tranquila sin celulares ☕✨'
+      },
+      {
+        day: 23,
+        weekday: 'Mié',
+        type: 'pregunta',
+        tag: 'Miércoles 23 · Víspera',
+        title: 'Nuestro Deseo Juntos',
+        question: 'Mañana es 24 y cerramos este primer calendario. Antes de que llegue Nochebuena, pidamos un deseo juntos para nosotros y lo que viene. ¿Cuál es ese deseo que quieres que cumplamos juntos?',
+        placeholder: 'Escribe aquí nuestro deseo compartido...',
+        whatsappPrefix: 'Nuestro deseo juntos antes de Nochebuena es: '
+      },
+      {
+        day: 24,
+        weekday: 'Jue',
+        type: 'vale',
+        tag: 'Jueves 24 · Nochebuena',
+        title: 'Nuestro Primer 24 Juntos',
+        folio: 'VALE #24-DIC · EDICIÓN ORO',
+        voucherTitle: 'Vestirnos Igual (Matching Outfits) + Gran Cierre',
+        voucherDesc: 'Feliz primera Navidad juntos, mi copilota. Hoy 24 cerramos este calendario como se debe: combinando nuestro outfit para vernos iguales en nuestro primer 24 juntos, tomarnos fotos para el recuerdo y celebrar todo lo bonito que apenas empieza.',
+        whatsappMsg: '¡Abrí el Día 24! Feliz Navidad, mi piloto 🎄❤️ ¡Listísima para vestirnos igual hoy y celebrar nuestro primer 24 juntos! 🥂✨'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 4. MOTOR DE AUDIO HÍBRIDO: YOUTUBE (MTwrIg6ETlk) + RESPALDO WEB AUDIO API
+     * ============================================================================
+     */
+    class HybridAudioManager {
+      constructor() {
+        this.ytPlayer = null;
+        this.ytReady = false;
+        this.ytPlaying = false;
+        this.isUserEnabled = false;
+        this.fallbackActive = false;
+
+        // Sintetizador Web Audio API de respaldo inmediato
+        this.ctx = null;
+        this.masterGain = null;
+        this.intervalId = null;
+        this.chordIndex = 0;
+        this.chords = [
+          [174.61, 220.00, 261.63, 329.63],
+          [164.81, 196.00, 246.94, 293.66],
+          [146.83, 174.61, 220.00, 261.63],
+          [130.81, 164.81, 196.00, 246.94]
+        ];
+      }
+
+      // Cargar API oficial de YouTube IFrame
+      loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+          this.initYouTubePlayer();
+          return;
+        }
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        window.onYouTubeIframeAPIReady = () => {
+          this.initYouTubePlayer();
+        };
+      }
+
+      initYouTubePlayer() {
+        this.ytPlayer = new YT.Player('yt-player', {
+          height: '1',
+          width: '1',
+          videoId: YOUTUBE_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            playlist: YOUTUBE_VIDEO_ID, // Necesario para que loop funcione en YouTube
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0
+          },
+          events: {
+            onReady: (event) => {
+              this.ytReady = true;
+              event.target.setVolume(45);
+              if (this.isUserEnabled) {
+                this.playYouTube();
+              }
+            },
+            onStateChange: (event) => {
+              // YT.PlayerState.PLAYING === 1
+              if (event.data === 1) {
+                this.ytPlaying = true;
+                this.stopFallbackSynth();
+                updateAudioUI(true);
+              }
+              // YT.PlayerState.ENDED === 0 (asegurar bucle)
+              if (event.data === 0 && this.isUserEnabled) {
+                this.ytPlayer.playVideo();
+              }
+            },
+            onError: () => {
+              // Si YouTube falla o está restringido, mantener sintetizador cálido
+              this.ytReady = false;
+              if (this.isUserEnabled && !this.fallbackActive) {
+                this.startFallbackSynth();
+              }
+            }
+          }
+        });
+      }
+
+      playYouTube() {
+        if (this.ytReady && this.ytPlayer && typeof this.ytPlayer.playVideo === 'function') {
+          try {
+            this.ytPlayer.setVolume(45);
+            this.ytPlayer.playVideo();
+          } catch (e) {}
+        }
+      }
+
+      pauseYouTube() {
+        if (this.ytReady && this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
+          try {
+            this.ytPlayer.pauseVideo();
+            this.ytPlaying = false;
+          } catch (e) {}
+        }
+      }
+
+      // Respaldo Web Audio API (suena al instante mientras YouTube carga en móvil)
+      initSynth() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+      }
+
+      playChord(frequencies) {
+        if (!this.ctx || !this.fallbackActive) return;
+        const now = this.ctx.currentTime;
+        const duration = 5.0;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(650, now);
+        filter.connect(this.masterGain);
+
+        frequencies.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const noteGain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq + (idx * 0.3), now);
+
+          const peak = idx === 0 ? 0.12 : 0.07;
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.linearRampToValueAtTime(peak, now + 1.3);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(noteGain);
+          noteGain.connect(filter);
+          osc.start(now);
+          osc.stop(now + duration + 0.1);
+        });
+      }
+
+      startFallbackSynth() {
+        this.initSynth();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.fallbackActive) return;
+
+        this.fallbackActive = true;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+        this.masterGain.gain.linearRampToValueAtTime(0.38, now + 1.2);
+
+        this.playChord(this.chords[this.chordIndex]);
+        this.chordIndex = (this.chordIndex + 1) % this.chords.length;
+
+        this.intervalId = setInterval(() => {
+          if (this.fallbackActive) {
+            this.playChord(this.chords[this.chordIndex]);
+            this.chordIndex = (this.chordIndex + 1) % this.chords.length;
+          }
+        }, 4400);
+      }
+
+      stopFallbackSynth() {
+        if (!this.ctx || !this.fallbackActive) return;
+        this.fallbackActive = false;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.8);
+        clearInterval(this.intervalId);
+      }
+
+      start() {
+        this.isUserEnabled = true;
+        updateAudioUI(true);
+
+        if (this.ytReady) {
+          this.playYouTube();
+          // Si en 2.2s YouTube aún no arranca por red móvil lenta, activar respaldo suave
+          setTimeout(() => {
+            if (this.isUserEnabled && !this.ytPlaying) {
+              this.startFallbackSynth();
+            }
+          }, 2200);
+        } else {
+          // Arranca respaldo inmediato mientras termina de cargar el iframe de YouTube
+          this.startFallbackSynth();
+        }
+      }
+
+      pause() {
+        this.isUserEnabled = false;
+        this.pauseYouTube();
+        this.stopFallbackSynth();
+        updateAudioUI(false);
+      }
+
+      toggle() {
+        if (this.isUserEnabled) {
+          this.pause();
+        } else {
+          this.start();
+        }
+      }
+    }
+
+    const audioManager = new HybridAudioManager();
+
+    function updateAudioUI(playing) {
+      const eq = document.getElementById('eq-container');
+      const label = document.getElementById('audio-label');
+      if (playing) {
+        eq.classList.add('playing');
+        label.textContent = 'Sonando';
+      } else {
+        eq.classList.remove('playing');
+        label.textContent = 'Pausado';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. PARTÍCULAS DORADAS EN CANVAS (LUZ NOCTURNA SUTIL)
+     * ============================================================================
+     */
+    function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.floor((width * height) / 19000), 55);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.7 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -Math.random() * 0.32 - 0.1,
+          alpha: Math.random() * 0.6 + 0.2,
+          pulseSpeed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.pulseSpeed;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(235, 198, 128, ${currentAlpha})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = 'rgba(229, 193, 123, 0.45)';
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      animate();
+    }
+
+    /**
+     * ============================================================================
+     * 6. BLOQUEO ESTRICTO EN TIEMPO REAL Y PERSISTENCIA EN LOCALSTORAGE
+     * ============================================================================
+     */
+    const STORAGE_KEY_OPENED = 'hastael24_opened_days_real_v1';
+    const STORAGE_KEY_ANSWERS = 'hastael24_saved_answers_v1';
+
+    function getOpenedDays() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_OPENED);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markDayAsOpened(dayNum) {
+      const opened = getOpenedDays();
+      if (!opened.includes(dayNum)) {
+        opened.push(dayNum);
+        try {
+          localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify(opened));
+        } catch (e) {}
+        renderCalendar();
+      }
+    }
+
+    function saveUserAnswer(dayNum, text) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ANSWERS);
+        const answers = saved ? JSON.parse(saved) : {};
+        answers[dayNum] = text;
+        localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      } catch (e) {}
+    }
+
+    function getSavedAnswer(dayNum) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ANSWERS);
+        const answers = saved ? JSON.parse(saved) : {};
+        return answers[dayNum] || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    /**
+     * Lógica estricta por fecha real:
+     * - En diciembre (mes 11): abre del día 1 al día actual (incluyendo días anteriores ya pasados,
+     *   y del 25 al 31 quedan todos abiertos para relectura).
+     * - Antes de diciembre (ej. noviembre): todo bloqueado.
+     */
+    function isDayUnlocked(dayNum) {
+      if (MODO_PRUEBA) return true;
+
+      const now = new Date();
+      const month = now.getMonth(); // 0 = Enero ... 10 = Noviembre, 11 = Diciembre
+      const currentDay = now.getDate();
+
+      if (month === 11) {
+        return dayNum <= currentDay;
+      }
+      return false;
+    }
+
+    // Actualiza el banner de cuenta regresiva si aún no es diciembre
+    function updateCountdownBanner() {
+      if (MODO_PRUEBA) return;
+
+      const now = new Date();
+      const month = now.getMonth();
+      const banner = document.getElementById('countdown-banner');
+      const textEl = document.getElementById('countdown-text');
+
+      if (month !== 11) {
+        // Calcular días exactos hasta el 1 de diciembre del año en curso
+        const decFirst = new Date(now.getFullYear(), 11, 1, 0, 0, 0);
+        const diffMs = decFirst - now;
+        const diffDays = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+        banner.classList.remove('hidden');
+        textEl.textContent = diffDays === 1
+          ? 'Falta 1 día para abrir el primer sobre el 1 de diciembre'
+          : `Faltan ${diffDays} días para abrir el primer sobre el 1 de diciembre`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Alerta / Toast elegante
+    let toastTimeout;
+    function showToast(message) {
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toastBox.classList.remove('opacity-0', '-translate-y-4');
+      toastBox.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+        toastBox.classList.add('opacity-0', '-translate-y-4');
+      }, 3400);
+    }
+
+    // Renderizar cuadrícula del calendario
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const openedDays = getOpenedDays();
+      const now = new Date();
+      const isDecember = now.getMonth() === 11;
+      const todayDate = now.getDate();
+
+      grid.innerHTML = '';
+
+      DAYS_DATA.forEach(item => {
+        const unlocked = isDayUnlocked(item.day);
+        const isOpened = openedDays.includes(item.day);
+        const isToday = !MODO_PRUEBA && isDecember && item.day === todayDate;
+        const dayFormatted = String(item.day).padStart(2, '0');
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `Día ${item.day}: ${unlocked ? 'Disponible' : 'Bloqueado'}`);
+
+        let stateClasses = '';
+        let statusIcon = '';
+        let statusLabel = '';
+
+        if (isOpened) {
+          stateClasses = 'bg-midnight-800/85 border-champagne-400/50 active:scale-95 hover:border-champagne-300';
+          statusIcon = `<span class="w-5 h-5 rounded-full bg-champagne-400/20 text-champagne-300 flex items-center justify-center shrink-0">
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 13l4 4L19 7"/></svg>
+                        </span>`;
+          statusLabel = 'Leído';
+        } else if (unlocked) {
+          stateClasses = 'bg-gradient-to-b from-midnight-800 to-midnight-900 border-champagne-400/60 card-available active:scale-95 hover:-translate-y-1';
+          statusIcon = `<span class="w-2.5 h-2.5 rounded-full bg-champagne-400 animate-ping shrink-0"></span>`;
+          statusLabel = isToday ? 'Hoy' : 'Abrir';
+        } else {
+          stateClasses = 'bg-midnight-900/55 border-cream-200/10 opacity-65 active:scale-[0.98]';
+          statusIcon = `<svg class="w-3.5 h-3.5 text-cream-200/45 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>`;
+          statusLabel = `${item.day} Dic`;
+        }
+
+        const isDay24 = item.day === 24;
+        const extra24 = isDay24 ? 'ring-1 ring-champagne-400/35' : '';
+
+        card.className = `group relative flex flex-col justify-between p-3.5 sm:p-5 min-h-[118px] sm:min-h-[155px] rounded-2xl border backdrop-blur-sm transition-all duration-300 text-left cursor-pointer ${stateClasses} ${extra24}`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full gap-1">
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] truncate ${unlocked ? 'text-champagne-400/90 font-medium' : 'text-cream-200/40'}">
+              ${item.weekday} · Dic
+            </span>
+            ${statusIcon}
+          </div>
+
+          <div class="my-auto py-1">
+            <span class="font-serif text-3xl sm:text-5xl font-normal tracking-tight transition-transform duration-300 group-hover:scale-105 inline-block ${unlocked ? 'text-cream-50' : 'text-cream-200/40'}">
+              ${dayFormatted}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between w-full pt-1.5 border-t ${unlocked ? 'border-champagne-400/15' : 'border-cream-200/5'}">
+            <span class="text-[10px] sm:text-[11px] font-light tracking-wide truncate ${isOpened ? 'text-champagne-300/90' : unlocked ? 'text-cream-100/90 font-medium' : 'text-cream-200/35'}">
+              ${statusLabel}
+            </span>
+            ${unlocked ? `<span class="text-champagne-400 text-[11px] sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">→</span>` : ''}
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (!unlocked) {
+            const checkNow = new Date();
+            if (checkNow.getMonth() !== 11) {
+              const decFirst = new Date(checkNow.getFullYear(), 11, 1);
+              const diffDays = Math.max(1, Math.ceil((decFirst - checkNow) / (1000 * 60 * 60 * 24)));
+              showToast(`Paciencia, mi copilota. Faltan ${diffDays} días para abrir el primer sobre el 1 de diciembre.`);
+            } else {
+              showToast(`Paciencia, mi copilota. El sobre del ${item.day} de diciembre aún está cerrado.`);
+            }
+            return;
+          }
+          openDayModal(item);
+        });
+
+        grid.appendChild(card);
+      });
+
+      // Actualizar barra de progreso
+      const count = openedDays.length;
+      const pct = Math.round((count / 24) * 100);
+      document.getElementById('progress-text').textContent = `${count} de 24 recuerdos descubiertos`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    /**
+     * ============================================================================
+     * 7. MODAL INTERACTIVO Y EXPERIENCIAS (5 TIPOS)
+     * ============================================================================
+     */
+    function buildWhatsAppURL(text) {
+      const cleanNumber = TU_NUMERO_WHATSAPP.replace(/\D/g, '');
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function openDayModal(item) {
+      markDayAsOpened(item.day);
+
+      const modal = document.getElementById('day-modal');
+      const modalCard = document.getElementById('modal-card');
+      const badge = document.getElementById('modal-badge');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+
+      badge.textContent = item.tag;
+      title.textContent = item.title;
+      body.innerHTML = '';
+
+      // 1. CARTA ÍNTIMA
+      if (item.type === 'carta') {
+        const paragraphsHTML = item.body
+          .map(p => `<p class="text-sm sm:text-base text-cream-100/90 font-light leading-relaxed">${p}</p>`)
+          .join('');
+
+        body.innerHTML = `
+          <div class="space-y-4 bg-midnight-950/45 p-5 sm:p-6 rounded-2xl border border-champagne-400/15">
+            ${paragraphsHTML}
+            <div class="pt-4 border-t border-champagne-400/15 text-right">
+              <p class="font-serif italic text-xl text-champagne-300">${item.signature}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. VALE CANJEABLE
+      else if (item.type === 'vale') {
+        const waLink = buildWhatsAppURL(item.whatsappMsg);
+        body.innerHTML = `
+          <div class="ticket-cutout rounded-2xl border border-champagne-400/45 p-5 sm:p-7 space-y-4 shadow-gold-glow">
+            <div class="flex items-center justify-between border-b border-dashed border-champagne-400/30 pb-3 gap-2">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-400 font-semibold">${item.folio}</span>
+              <span class="text-[10px] uppercase tracking-wider text-cream-200/50">Exclusivo para ti</span>
+            </div>
+            
+            <div class="space-y-2 py-1">
+              <h4 class="font-serif text-2xl sm:text-3xl text-champagne-200 leading-snug">${item.voucherTitle}</h4>
+              <p class="text-sm text-cream-100/85 font-light leading-relaxed">${item.voucherDesc}</p>
+            </div>
+
+            <div class="pt-2">
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-gradient-to-r from-champagne-500 to-champagne-300 text-midnight-950 font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-lg text-center">
+                <span>Canjear este vale por WhatsApp</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. TARJETA RASCA Y GANA (TÁCTIL MÓVIL)
+      else if (item.type === 'rasca') {
+        const waLink = buildWhatsAppURL(item.whatsappMsg);
+        body.innerHTML = `
+          <p class="text-xs sm:text-sm text-cream-200/80 text-center font-light">${item.subtitle}</p>
+          
+          <div class="relative w-full h-56 sm:h-60 rounded-2xl overflow-hidden border border-champagne-400/40 bg-midnight-950 select-none shadow-inner">
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-midnight-800 to-midnight-950">
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne-400 mb-1.5">✦ Premio Descubierto ✦</span>
+              <h4 class="font-serif text-2xl sm:text-3xl text-cream-50 mb-2 leading-tight">${item.hiddenTitle}</h4>
+              <p class="text-xs sm:text-sm text-cream-200/85 font-light leading-relaxed">${item.hiddenText}</p>
+            </div>
+            
+            <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing transition-opacity duration-700"></canvas>
+          </div>
+
+          <div id="scratch-action" class="opacity-0 pointer-events-none transition-all duration-500 transform translate-y-2">
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-champagne-400 text-midnight-950 font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-champagne-300 active:scale-[0.98] transition-all text-center">
+              <span>Reclamar sorpresa por WhatsApp</span>
+            </a>
+          </div>
+        `;
+
+        requestAnimationFrame(() => setupScratchCard());
+      }
+
+      // 4. PREGUNTA / RETO CON PERSISTENCIA Y ENVÍO A WHATSAPP
+      else if (item.type === 'pregunta') {
+        const previousAnswer = getSavedAnswer(item.day);
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-midnight-950/55 border border-champagne-400/20">
+              <p class="text-sm sm:text-base text-cream-100/90 font-light leading-relaxed">${item.question}</p>
+            </div>
+
+            <div class="space-y-2">
+              <label for="user-answer" class="block text-xs uppercase tracking-widest text-champagne-300/85">Tu respuesta:</label>
+              <textarea id="user-answer" rows="3" placeholder="${item.placeholder}" class="w-full rounded-2xl bg-midnight-950/85 border border-champagne-400/30 focus:border-champagne-400 focus:outline-none p-4 text-cream-50 placeholder-cream-200/35 resize-none transition-colors">${previousAnswer}</textarea>
+            </div>
+
+            <button id="send-answer-btn" type="button" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-gradient-to-r from-champagne-500 to-champagne-300 text-midnight-950 font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer">
+              <span>Enviarme tu respuesta por WhatsApp</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </div>
+        `;
+
+        const textarea = document.getElementById('user-answer');
+        textarea.addEventListener('input', () => {
+          saveUserAnswer(item.day, textarea.value);
+        });
+
+        document.getElementById('send-answer-btn').addEventListener('click', () => {
+          const answer = textarea.value.trim();
+          if (!answer) {
+            showToast('Escribe primero tu respuesta para enviármela 😉');
+            return;
+          }
+          saveUserAnswer(item.day, answer);
+          const fullText = `${item.whatsappPrefix}"${answer}"`;
+          window.open(buildWhatsAppURL(fullText), '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      // 5. DEDICATORIA MUSICAL EN YOUTUBE MUSIC GRATIS (PAUSA MÚSICA DE FONDO AL ABRIR)
+      else if (item.type === 'musica') {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-midnight-950/65 border border-champagne-400/25 p-5 sm:p-6 space-y-5">
+            <div class="flex items-center gap-4">
+              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-midnight-950 via-midnight-800 to-champagne-500/30 border border-champagne-400/50 flex items-center justify-center shrink-0 vinyl-spin shadow-gold-glow">
+                <div class="w-6 h-6 rounded-full bg-champagne-400/90 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-midnight-950"></div>
+                </div>
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-champagne-400">Canción Dedicada</span>
+                <h4 class="font-serif text-xl sm:text-2xl text-cream-50 leading-tight">${item.songTitle}</h4>
+                <p class="text-xs text-cream-200/65 truncate mt-0.5">${item.artist}</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-cream-100/85 font-light leading-relaxed italic border-l-2 border-champagne-400/45 pl-4">
+              "${item.note}"
+            </p>
+
+            <a id="ytmusic-open-btn" href="${item.musicUrl}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#FF0033] to-[#cc0029] hover:brightness-110 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 active:scale-[0.98] transition-all shadow-lg">
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>
+              <span>Escuchar gratis en YouTube Music</span>
+            </a>
+          </div>
+        `;
+
+        // Pausar música de fondo automáticamente al abrir YouTube Music para evitar cruce de audio
+        document.getElementById('ytmusic-open-btn').addEventListener('click', () => {
+          audioManager.pause();
+        });
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      });
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      const modalCard = document.getElementById('modal-card');
+
+      modal.classList.add('opacity-0');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 280);
+    }
+
+    /**
+     * ============================================================================
+     * 8. MECÁNICA TÁCTIL DE "RASCA Y GANA" (CANVAS)
+     * ============================================================================
+     */
+    function setupScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c89d4c');
+      grad.addColorStop(0.5, '#ebd094');
+      grad.addColorStop(1, '#b88b3a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+      ctx.fillStyle = '#070c18';
+      ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✦ DESLIZA TU DEDO AQUÍ ✦', canvas.width / 2, canvas.height / 2);
+
+      let isDrawing = false;
+      let revealed = false;
+
+      function getCoords(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - bounds.left,
+          y: clientY - bounds.top
+        };
+      }
+
+      function scratch(x, y) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        checkRevealProgress();
+      }
+
+      function checkRevealProgress() {
+        if (revealed) return;
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+        let transparentCount = 0;
+
+        for (let i = 3; i < pixels.length; i += 64) {
+          if (pixels[i] === 0) transparentCount++;
+        }
+
+        const totalSampled = pixels.length / 64;
+        if (transparentCount / totalSampled > 0.40) {
+          revealed = true;
+          canvas.style.opacity = '0';
+          canvas.style.pointerEvents = 'none';
+          const actionDiv = document.getElementById('scratch-action');
+          if (actionDiv) {
+            actionDiv.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          }
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        const { x, y } = getCoords(e);
+        scratch(x, y);
+      });
+
+      canvas.addEventListener('mousemove', (e) => {
+        if (!isDrawing) return;
+        const { x, y } = getCoords(e);
+        scratch(x, y);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDrawing = false;
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const { x, y } = getCoords(e);
+        scratch(x, y);
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        const { x, y } = getCoords(e);
+        scratch(x, y);
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        isDrawing = false;
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 9. INICIALIZACIÓN GENERAL
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      audioManager.loadYouTubeAPI();
+      initParticles();
+      updateCountdownBanner();
+      renderCalendar();
+
+      if (MODO_PRUEBA) {
+        document.getElementById('test-mode-banner').classList.remove('hidden');
+      }
+
+      const enterBtn = document.getElementById('enter-btn');
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const mainApp = document.getElementById('main-app');
+
+      enterBtn.addEventListener('click', () => {
+        audioManager.start();
+        welcomeScreen.classList.add('opacity-0', 'pointer-events-none');
+        mainApp.classList.remove('opacity-0');
+        setTimeout(() => {
+          welcomeScreen.style.display = 'none';
+        }, 1000);
+      });
+
+      document.getElementById('audio-toggle').addEventListener('click', () => {
+        audioManager.toggle();
+      });
+
+      document.getElementById('close-modal').addEventListener('click', closeDayModal);
+      document.getElementById('day-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'day-modal') {
+          closeDayModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDayModal();
+      });
+    });
+  </script>
+</body>
+</html>
